@@ -25,6 +25,7 @@
 html,body{margin:0;padding:0;height:100%}
 body{
   background:var(--bg);color:var(--light);font-family:var(--sans);
+  display:flex;flex-direction:column;height:100vh;overflow-x:hidden;overflow-y:auto;
   text-rendering:optimizeLegibility;
   background-image:
     radial-gradient(1400px 800px at 50% 30%,rgba(199,160,89,.10),transparent 72%),
@@ -32,7 +33,6 @@ body{
     radial-gradient(circle at 100% 100%,rgba(0,0,0,.24),transparent 42%),
     repeating-linear-gradient(0deg,rgba(199,160,89,.018) 0 1px,transparent 1px 5px),
     linear-gradient(180deg,#2f251a 0%,#211912 52%,#2f251a 100%);
-  overflow:hidden;
 }
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
@@ -42,7 +42,7 @@ p{margin:0}
 
 /* ---------- 题签式顶栏 ---------- */
 .topbar{
-  height:70px;display:flex;align-items:center;justify-content:space-between;
+  flex:none;min-height:70px;display:flex;align-items:center;justify-content:space-between;
   padding:0 34px;gap:20px;position:relative;z-index:20;
   background:linear-gradient(180deg,#382c1f,#2a2117);
   border-bottom:1px solid var(--line);
@@ -75,7 +75,7 @@ p{margin:0}
 
 /* ---------- 年代丝带 ---------- */
 .era-bar{
-  height:46px;display:flex;align-items:center;gap:24px;padding:0 34px;z-index:15;position:relative;
+  flex:none;min-height:46px;display:flex;align-items:center;gap:24px;padding:0 34px;z-index:15;position:relative;
   background:linear-gradient(180deg,rgba(46,36,25,.92),rgba(36,28,20,.72));
   border-bottom:1px solid var(--hair);
 }
@@ -105,7 +105,7 @@ p{margin:0}
 .era-music .em-line{font-family:var(--serif);font-size:13px;color:var(--light);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s;letter-spacing:.04em}
 
 /* ---------- 画卷舞台 ---------- */
-.stage{display:flex;height:calc(100vh - 70px - 46px - 52px - 26px);min-height:0;position:relative}
+.stage{display:flex;flex:1 1 auto;height:auto;min-height:0;position:relative}
 .viewport{flex:1;min-width:0;display:flex;flex-direction:column;padding:10px 0 8px 26px;position:relative}
 .stage-head{display:none}
 .scroll-shell{
@@ -318,13 +318,13 @@ p{margin:0}
 
 /* ---------- 实色底栏：不透底、不遮挡 ---------- */
 .dock{
-  height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  flex:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;
   padding:0 26px;border-top:1px solid rgba(199,160,89,.55);
   background:linear-gradient(180deg,#32271b,#241c14);
   box-shadow:0 -4px 12px rgba(0,0,0,.26);z-index:20;position:relative;
 }
 .credit-bar{
-  height:26px;display:flex;align-items:center;justify-content:center;gap:16px;
+  flex:none;min-height:26px;padding:4px 8px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;
   background:#1e1710;border-top:1px solid rgba(199,160,89,.22);
   font-size:11.5px;letter-spacing:.08em;color:var(--light-dim);z-index:20;
 }
@@ -584,7 +584,7 @@ p{margin:0}
   .tool-sep{margin:0 4px}
 }
 @media(max-width:860px){
-  body{overflow:auto;padding-bottom:136px}
+  body{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;padding-bottom:172px}
   :root{--dock-h:158px}
   .topbar{height:auto;min-height:64px;flex-wrap:wrap;padding:10px 14px;gap:8px}
   .brand h1{font-size:21px}
@@ -594,11 +594,11 @@ p{margin:0}
   .era-left{width:auto;flex:1}
   .era-track{flex-basis:100%;order:3}
   .era-music{width:auto;flex:none;border-left:none;padding-left:0}
-  .stage{height:auto;flex-direction:column}
-  .viewport{padding:12px 0 8px}
-  .scroll-shell{height:calc(100vh - 372px);min-height:360px}
-  .map-panel{width:100%;height:460px;border-left:none;border-top:1px solid var(--line)}
-  .map-panel.expanded{top:70px;left:8px;right:8px;bottom:calc(var(--dock-h) + 8px);z-index:45}
+  .stage{height:auto;flex:1 1 auto;min-height:0;flex-direction:column}
+  .viewport{padding:12px 0 8px;flex:none}
+  .scroll-shell{height:440px;min-height:360px;flex:none}
+  .map-panel{width:100%;height:460px;flex:none;border-left:none;border-top:1px solid var(--line)}
+  .map-panel.expanded{top:8px;left:8px;right:8px;bottom:8px;z-index:45}
   .dock{
     position:fixed;left:0;right:0;bottom:26px;height:auto;min-height:0;display:grid;
     grid-template-columns:auto minmax(0,1fr);gap:8px 12px;padding:10px 14px;align-items:center;
@@ -710,7 +710,7 @@ p{margin:0}
     <div id="eraDots"></div>
   </div>
   <div class="era-music" aria-live="off">
-    <span class="em-title" id="hymnTitle">♫ 随阶段 · 牧者之歌（钢琴）</span>
+    <span class="em-title" id="hymnTitle">♫ 牧者之歌（钢琴）</span>
     <span class="em-line" id="hymnLine">耶和华是我的牧者，我必不致缺乏（诗 23:1）</span>
   </div>
 </div>
@@ -1807,7 +1807,7 @@ const HYMNS={
   },
   /* 第二阶段「为奴与御狱」：低沉缓行的小调，安静持守 */
   valley:{
-    title:'♫ 幽谷等候 · 阶段二（原创钢琴）', short:'幽谷等候（钢琴）',
+    title:'♫ 幽谷等候（原创钢琴）', short:'幽谷等候（钢琴）',
     pad:[50,57,65], beat:0.96,
     lyrics:[
       '耶和华与约瑟同在，他就百事顺利（创 39:2）',
@@ -1828,7 +1828,7 @@ const HYMNS={
   },
   /* 第三阶段「受封治理」：开阔庄重的大调，丰年积蓄 */
   plenty:{
-    title:'♫ 丰年颂 · 阶段三（原创钢琴）', short:'丰年颂（钢琴）',
+    title:'♫ 丰年颂（原创钢琴）', short:'丰年颂（钢琴）',
     pad:[43,50,55], beat:0.78,
     lyrics:[
       '神已将所要作的事指示法老了（创 41:25）',
@@ -1850,7 +1850,7 @@ const HYMNS={
   },
   /* 第五阶段「守望应许」：沉静盼望，指向应许之地 */
   promise:{
-    title:'♫ 应许之地 · 阶段五（原创钢琴）', short:'应许之地（钢琴）',
+    title:'♫ 应许之地（原创钢琴）', short:'应许之地（钢琴）',
     pad:[41,48,53], beat:0.95,
     lyrics:[
       '神差我在你们以先来，为要给你们存留余种在世上，又要大施拯救，保全你们的生命（创 45:7）',
@@ -1870,7 +1870,6 @@ const HYMNS={
     ]
   }
 };
-const PHASE_NO={p1:'一',p2:'二',p3:'三',p4:'四',p5:'五'};
 class AmbientMusic{
   constructor(){
     this.ctx=null;this.master=null;this.playing=false;this.timer=null;this.melodyTimer=null;
@@ -1881,10 +1880,6 @@ class AmbientMusic{
   musicTitle(){
     const t=this.currentTrack();
     if(!HYMNS[t])return '♪ 静谧伴读 · 钢琴泛音';
-    if(this.trackMode==='auto'){
-      const p=PHASES.find(x=>x.id===this.phaseId)||PHASES[0];
-      return `♫ 阶段${PHASE_NO[p.id]} · ${p.name} · ${HYMNS[t].short}`;
-    }
     return '♫ '+HYMNS[t].short;
   }
   syncPhase(index){
