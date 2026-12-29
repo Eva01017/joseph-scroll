@@ -678,7 +678,7 @@ p{margin:0}
   <nav class="tools" aria-label="互动功能">
     <button class="tool" id="btnMusic" title="背景钢琴配乐"><span class="ico">♫</span>音乐<i class="dot"></i></button>
     <select class="track-select" id="trackSelect" aria-label="背景乐曲选择">
-      <option value="auto">♫ 随阶段自动配乐</option>
+      <option value="auto">♫ 随卷轴自动配乐</option>
       <option value="psalm23">♫ 牧者之歌（钢琴）</option>
       <option value="valley">♫ 幽谷等候（钢琴）</option>
       <option value="plenty">♫ 丰年颂（钢琴）</option>
@@ -696,7 +696,7 @@ p{margin:0}
   </nav>
 </header>
 
-<!-- 年代轨迹：随卷轴进度推进，右侧显示当前阶段配乐 -->
+<!-- 年代轨迹：随卷轴进度推进，右侧显示当前配乐 -->
 <div class="era-bar" id="eraBar" aria-label="约瑟行传年代时间轴">
   <div class="era-left">
     <span class="era-caption">年 代 轨 迹</span>
@@ -790,7 +790,7 @@ p{margin:0}
     </div>
     <div class="modal-body">
       <div class="mind-wrap"><svg id="mindSvg" viewBox="0 0 1000 560" role="img" aria-label="约瑟行传思维导图"></svg></div>
-      <div class="mind-tip">五个阶段 · 十三幕事件 · 由迦南至埃及，再回望应许之地</div>
+      <div class="mind-tip">五段历程 · 十三幕事件 · 由迦南至埃及，再回望应许之地</div>
     </div>
   </div>
 </div>
@@ -851,7 +851,7 @@ p{margin:0}
           <button class="d-btn" id="dramaJump">◎ 查看画卷对应幕</button>
           <button class="d-btn" id="dramaQuiz">✦ 进入游戏闯关</button>
         </div>
-        <p class="drama-note">剧本说明：「旁白」依经文顺序作叙述衔接，其余引号内文字均为和合本经文原话；不增补虚构情节、人物对白或心理描写。打开约瑟史剧时会自动配以《约瑟之歌（钢琴）》，关闭后恢复此前阶段配乐。</p>
+        <p class="drama-note">剧本说明：「旁白」依经文顺序作叙述衔接，其余引号内文字均为和合本经文原话；不增补虚构情节、人物对白或心理描写。打开约瑟史剧时会自动配以《约瑟之歌（钢琴）》，关闭后恢复此前配乐。</p>
       </aside>
     </div>
   </div>
@@ -1119,7 +1119,7 @@ function buildScroll(){
     <div class="sub-en">The Chronicle of Joseph</div>
     <div class="sub">从牧羊少年到埃及宰相</div>
     <div class="rule"></div>
-    <p class="lead">依圣经《创世记》原文记述，循年代与行踪缓缓展开：迦南的梦与坑、埃及的府与狱、法老的梦与仓、兄弟的泪与相认、歌珊的重逢与麦比拉的归葬。上方年代轨迹与右侧地理轨迹随卷轴同步推进，配乐亦随五个阶段自动更换钢琴曲目；亦可进入七幕《约瑟史剧》，或随时开始游戏闯关，十关依时间线循序推进。</p>
+    <p class="lead">依圣经《创世记》原文记述，循年代与行踪缓缓展开：迦南的梦与坑、埃及的府与狱、法老的梦与仓、兄弟的泪与相认、歌珊的重逢与麦比拉的归葬。上方年代轨迹与右侧地理轨迹随卷轴同步推进，配乐亦随五段历程自动更换钢琴曲目；亦可进入七幕《约瑟史剧》，或随时开始游戏闯关，十关依时间线循序推进。</p>
     <div class="keyverse">「从前你们的意思是要害我，但神的意思原是好的，要保全许多人的性命，成就今日的光景。」<cite>—— 创世记 50:20</cite></div>
     <button class="start-btn" id="startScroll">展 卷 启 程 →</button>
     <p class="note-small">年代按保守派圣经年表推算（约瑟生约前 1915 年、卒约前 1805 年），圣经未载绝对年份，故均标「约」；叙事严格依据原文，不作情节增改。</p>`;
@@ -1691,7 +1691,7 @@ function renderQuiz(){
   }
   const q=QUESTIONS[quizState.idx];
   const ch=CHAPTERS[q.chapter];
-  goTo(q.chapter,true); // 闯关进度与画卷幕次、年代轴、地图、阶段配乐同步
+  goTo(q.chapter,true); // 闯关进度与画卷幕次、年代轴、地图、配乐同步
   const letters=['A','B','C','D'];
   body.innerHTML=`
     <div class="quiz-chapter">对应第 ${ch.no} 幕 · ${ch.title} · ${ch.ref}</div>
@@ -1805,7 +1805,7 @@ const HYMNS={
       ['E4',1],['D4',1],['E4',1],['F#4',1],['D4',3]
     ]
   },
-  /* 第二阶段「为奴与御狱」：低沉缓行的小调，安静持守 */
+  /* 「为奴与御狱」：低沉缓行的小调，安静持守 */
   valley:{
     title:'♫ 幽谷等候（原创钢琴）', short:'幽谷等候（钢琴）',
     pad:[50,57,65], beat:0.96,
@@ -1826,7 +1826,7 @@ const HYMNS={
       ['A3',1],['C4',1],['E4',1.5],['D4',.5],['C#4',1],['D4',3]
     ]
   },
-  /* 第三阶段「受封治理」：开阔庄重的大调，丰年积蓄 */
+  /* 「受封治理」：开阔庄重的大调，丰年积蓄 */
   plenty:{
     title:'♫ 丰年颂（原创钢琴）', short:'丰年颂（钢琴）',
     pad:[43,50,55], beat:0.78,
@@ -1848,7 +1848,7 @@ const HYMNS={
       ['C5',1],['B4',1],['A4',1],['G4',3]
     ]
   },
-  /* 第五阶段「守望应许」：沉静盼望，指向应许之地 */
+  /* 「守望应许」：沉静盼望，指向应许之地 */
   promise:{
     title:'♫ 应许之地（原创钢琴）', short:'应许之地（钢琴）',
     pad:[41,48,53], beat:0.95,
@@ -1890,7 +1890,7 @@ class AmbientMusic{
       const t=phase.track;
       if(this.playing){
         this.setTrack(t,true);
-        setStatus('阶段配乐 · '+HYMNS[t].short);
+        setStatus('当前配乐 · '+HYMNS[t].short);
       }
     }
     if(!this.playing){
@@ -2036,7 +2036,7 @@ class AmbientMusic{
     else{this.trackMode='manual';this.track=t;}
     const eff=this.currentTrack();
     if(this.playing){
-      // 柔和淡出再切换，避免阶段转换时旋律突兀
+      // 柔和淡出再切换，避免曲目切换时旋律突兀
       const now=this.ctx.currentTime;
       const vol=+(document.getElementById('volume').value/100)*.48;
       this.master.gain.cancelScheduledValues(now);
