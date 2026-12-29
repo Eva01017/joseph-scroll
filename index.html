@@ -81,7 +81,7 @@ p{margin:0}
 .era-left{width:232px;flex:none}
 .era-caption{font-size:10px;letter-spacing:.30em;color:var(--gold);font-weight:700}
 .era-now{display:block;font-family:var(--serif);font-size:16px;color:var(--light);font-weight:700;font-weight:700;margin-top:2px;letter-spacing:.06em;white-space:nowrap}
-.era-track{flex:1;min-width:0;position:relative;height:48px}
+.era-track{flex:1;min-width:0;position:relative;height:48px;container-type:inline-size;container-name:eratime}
 .era-rail{position:absolute;left:0;right:0;top:14px;height:1px;background:rgba(101,64,18,.24)}
 .era-fill{position:absolute;left:0;top:14px;height:1px;background:var(--burgundy);width:0;transition:width .35s ease}
 .era-seg{position:absolute;top:10px;height:4px;border-radius:2px;opacity:.86;filter:brightness(1.38)}
@@ -621,6 +621,18 @@ p{margin:0}
   .era-seg-lbl b{font-size:10.5px;letter-spacing:.02em}
 }
 @media(max-width:380px){
+  .era-seg-lbl{display:none}
+}
+/* 按年代轴轨道实际宽度自适应，覆盖桌面中间档（861–1010px）与极窄屏 */
+@container eratime (max-width:500px){
+  .era-seg-lbl span{display:none}
+  .era-seg-lbl{top:24px}
+}
+@container eratime (max-width:380px){
+  .era-seg-lbl{font-size:10.5px;letter-spacing:0}
+  .era-seg-lbl b{font-size:10.5px;letter-spacing:.02em}
+}
+@container eratime (max-width:300px){
   .era-seg-lbl{display:none}
 }
 @media(max-height:1000px) and (min-width:861px){
