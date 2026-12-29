@@ -580,7 +580,8 @@ p{margin:0}
   .tool-sep{flex-basis:100%;height:0;margin:0;background:none}
   .era-bar{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 14px;gap:6px}
   .era-left{width:auto;flex:1}
-  .era-track{flex-basis:100%;order:3}
+  .era-track{flex-basis:100%;order:3;height:50px}
+  .era-seg-lbl{top:21px}
   .stage{height:auto;flex:1 1 auto;min-height:0;flex-direction:column}
   .viewport{padding:12px 0 8px;flex:none}
   .scroll-shell{height:440px;min-height:360px;flex:none}
@@ -606,17 +607,20 @@ p{margin:0}
   .prologue h2{font-size:38px}
 }
 @media(max-width:640px){
-  .era-track{height:78px}
+  .era-track{height:68px}
+  .era-rail,.era-fill{top:10px}
+  .era-seg,.era-dot{top:6px}
+  .era-marker{top:0}
 }
 @media(max-width:480px){
   .era-bar{padding:8px 10px}
 }
-/* 轨道较窄时，五个时期标签分上下两行错落排布，年限完整保留且互不重叠 */
+/* 轨道较窄时，五个时期标签分上下两行紧贴轨线错落排布，年限完整保留且互不重叠 */
 @container eratime (max-width:500px){
-  .era-seg-lbl{top:23px;font-size:10px;letter-spacing:0;line-height:1.25}
+  .era-seg-lbl{top:19px;font-size:10px;letter-spacing:0;line-height:1.15}
   .era-seg-lbl b{font-size:10.5px;letter-spacing:.04em}
   .era-seg-lbl span{font-size:9.5px}
-  .era-seg-lbl:nth-child(4n){top:49px}
+  .era-seg-lbl:nth-child(4n){top:41px}
 }
 @container eratime (max-width:340px){
   .era-seg-lbl{font-size:9px}
