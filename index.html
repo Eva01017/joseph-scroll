@@ -96,12 +96,6 @@ p{margin:0}
 .era-dot.visited{background:var(--gold)}
 .era-dot.active{width:12px;height:12px;margin-left:-6px;margin-top:-2px;background:var(--gold);border-color:#f0e3c6;box-shadow:0 0 0 2px rgba(199,160,89,.30)}
 .era-marker{position:absolute;top:4px;width:1px;height:22px;margin-left:-.5px;background:var(--burgundy);opacity:0;transition:left .35s ease,opacity .2s}
-.era-music{
-  width:290px;flex:none;border-left:1px solid var(--hair);padding-left:20px;
-  display:flex;flex-direction:column;justify-content:center;overflow:hidden;
-}
-.era-music .em-title{font-size:12.5px;color:var(--gold-bright);font-weight:700;letter-spacing:.10em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.era-music .em-line{font-family:var(--serif);font-size:13px;color:var(--light);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .3s;letter-spacing:.04em}
 
 /* ---------- 画卷舞台 ---------- */
 .stage{display:flex;flex:1 1 auto;height:auto;min-height:0;position:relative}
@@ -556,7 +550,6 @@ p{margin:0}
 /* Responsive */
 @media(max-width:1300px){
   .map-panel{width:390px}
-  .era-music{width:230px}
   .chapter{width:560px;padding:22px 44px 18px}
   .prologue{width:500px;padding:22px 48px}
 }
@@ -565,7 +558,6 @@ p{margin:0}
   .brand small,.brand-en{display:none}
   .tool{padding:6px 9px;font-size:12px}
   .era-left{width:190px}
-  .era-music{width:190px}
   .chapter{width:500px;padding:22px 36px 18px}
   .prologue{width:460px;padding:20px 38px}
 }
@@ -586,7 +578,6 @@ p{margin:0}
   .era-bar{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 14px;gap:6px}
   .era-left{width:auto;flex:1}
   .era-track{flex-basis:100%;order:3}
-  .era-music{width:auto;flex:none;border-left:none;padding-left:0}
   .stage{height:auto;flex:1 1 auto;min-height:0;flex-direction:column}
   .viewport{padding:12px 0 8px;flex:none}
   .scroll-shell{height:440px;min-height:360px;flex:none}
@@ -713,7 +704,7 @@ p{margin:0}
   </nav>
 </header>
 
-<!-- 年代轨迹：随卷轴进度推进，右侧显示当前阶段配乐 -->
+<!-- 年代轨迹：随卷轴进度推进 -->
 <div class="era-bar" id="eraBar" aria-label="约瑟行传年代时间轴">
   <div class="era-left">
     <span class="era-caption">年 代 轨 迹</span>
@@ -725,10 +716,6 @@ p{margin:0}
     <div class="era-marker" id="eraMarker"></div>
     <div id="eraSegs"></div>
     <div id="eraDots"></div>
-  </div>
-  <div class="era-music" aria-live="off">
-    <span class="em-title" id="hymnTitle">♫ 牧者之歌（钢琴）</span>
-    <span class="em-line" id="hymnLine">耶和华是我的牧者，我必不致缺乏（诗 23:1）</span>
   </div>
 </div>
 
@@ -1911,9 +1898,9 @@ class AmbientMusic{
       }
     }
     if(!this.playing){
-      document.getElementById('hymnTitle').textContent=this.musicTitle();
+      setText('hymnTitle',this.musicTitle());
       const h=HYMNS[this.currentTrack()];
-      if(h&&changed)document.getElementById('hymnLine').textContent=h.lyrics[0];
+      if(h&&changed)setText('hymnLine',h.lyrics[0]);
     }
   }
   noteFreq(midi){return 440*Math.pow(2,(midi-69)/12);}
@@ -1973,13 +1960,13 @@ class AmbientMusic{
   }
   showLyric(title,line){
     const tEl=document.getElementById('hymnTitle'),lEl=document.getElementById('hymnLine');
-    tEl.textContent=title||this.musicTitle();
-    if(lEl.textContent!==line){lEl.style.opacity='.25';setTimeout(()=>{lEl.textContent=line;lEl.style.opacity='1';},180);}
+    if(tEl)tEl.textContent=title||this.musicTitle();
+    if(lEl&&lEl.textContent!==line){lEl.style.opacity='.25';setTimeout(()=>{lEl.textContent=line;lEl.style.opacity='1';},180);}
   }
   hideLyric(){
-    document.getElementById('hymnTitle').textContent=this.musicTitle();
+    setText('hymnTitle',this.musicTitle());
     const lEl=document.getElementById('hymnLine');
-    lEl.textContent='纯钢琴泛音铺底 · 安静读经';
+    if(lEl)lEl.textContent='纯钢琴泛音铺底 · 安静读经';
   }
   start(){
     if(this.playing)return;
@@ -2063,7 +2050,7 @@ class AmbientMusic{
       this.restartSchedule();
       this.master.gain.linearRampToValueAtTime(vol,now+.75);
     }else{
-      document.getElementById('hymnTitle').textContent=this.musicTitle();
+      setText('hymnTitle',this.musicTitle());
       if(!HYMNS[eff])this.hideLyric();
     }
     if(!silent)setStatus('已选择：'+this.musicTitle().replace(/^[♫♪]\s*/,''));
@@ -2079,6 +2066,7 @@ document.getElementById('trackSelect').addEventListener('change',e=>music.setTra
    ============================================================ */
 let autoMode=false,readTimer=null,subtitleTimer=null;
 function setStatus(t){document.getElementById('status').textContent=t;}
+function setText(id,v){const e=document.getElementById(id);if(e)e.textContent=v;}
 function showSubtitle(text,ms=9000){
   const s=document.getElementById('subtitle');
   s.textContent=text;s.classList.add('show');
