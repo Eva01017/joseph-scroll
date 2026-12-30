@@ -74,14 +74,14 @@ p{margin:0}
 
 /* ---------- 年代丝带 ---------- */
 .era-bar{
-  flex:none;min-height:54px;display:flex;align-items:center;gap:24px;padding:0 34px;z-index:15;position:relative;
+  flex:none;min-height:58px;display:flex;align-items:center;gap:24px;padding:0 34px;z-index:15;position:relative;
   background:linear-gradient(180deg,#2e2419,#241c14);
   border-bottom:1px solid var(--hair);
 }
 .era-left{width:232px;flex:none}
 .era-caption{font-size:10px;letter-spacing:.30em;color:var(--gold);font-weight:700}
 .era-now{display:block;font-family:var(--serif);font-size:16px;color:var(--light);font-weight:700;font-weight:700;margin-top:2px;letter-spacing:.06em;white-space:nowrap}
-.era-track{flex:1;min-width:0;position:relative;height:48px;container-type:inline-size;container-name:eratime}
+.era-track{flex:1;min-width:0;position:relative;height:52px;container-type:inline-size;container-name:eratime}
 .era-rail{position:absolute;left:0;right:0;top:14px;height:1px;background:rgba(101,64,18,.24)}
 .era-fill{position:absolute;left:0;top:14px;height:1px;background:var(--burgundy);width:0;transition:width .35s ease}
 .era-seg{position:absolute;top:10px;height:4px;border-radius:2px;opacity:.86;filter:brightness(1.38)}
@@ -96,6 +96,7 @@ p{margin:0}
 .era-dot.visited{background:var(--gold)}
 .era-dot.active{width:12px;height:12px;margin-left:-6px;margin-top:-2px;background:var(--gold);border-color:#f0e3c6;box-shadow:0 0 0 2px rgba(199,160,89,.30)}
 .era-marker{position:absolute;top:4px;width:1px;height:22px;margin-left:-.5px;background:var(--burgundy);opacity:0;transition:left .35s ease,opacity .2s}
+.era-legend{display:none}
 
 /* ---------- 画卷舞台 ---------- */
 .stage{display:flex;flex:1 1 auto;height:auto;min-height:0;position:relative}
@@ -587,9 +588,14 @@ p{margin:0}
   .era-seg,.era-dot{top:6px}
   .era-dot.active{margin-top:-2px}
   .era-marker{top:0;height:20px}
-  .era-seg-lbl{top:19px;font-size:10.5px;letter-spacing:.02em;line-height:1.15}
-  .era-seg-lbl b{font-size:11px;letter-spacing:.04em}
-  .era-seg-lbl span{display:none}
+  .era-seg-lbl{top:19px;font-size:10px;letter-spacing:.02em;line-height:1.15}
+  .era-seg-lbl b{font-size:10.5px;letter-spacing:.04em}
+  .era-seg-lbl span{font-size:9px}
+  .era-legend{display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:12px}
+  .era-legend-item{text-align:center;min-width:0;line-height:1.2}
+  .era-legend-item i{display:block;height:2px;width:64%;margin:0 auto 2px;border-radius:1px}
+  .era-legend-item b{display:block;font-size:10px;color:var(--light);font-weight:700;letter-spacing:.02em;white-space:nowrap}
+  .era-legend-item span{display:block;font-size:9px;color:var(--light-dim);white-space:nowrap}
   .stage{height:auto;flex:1 1 auto;min-height:0;flex-direction:column}
   .viewport{padding:12px 0 8px;flex:none}
   .scroll-shell{height:auto;min-height:0;flex:none}
@@ -616,9 +622,27 @@ p{margin:0}
   .prologue h2{font-size:38px}
 }
 @media(max-width:640px){
-  .era-bar{min-height:38px;padding:6px 10px;gap:8px}
-  .era-track{height:26px}
+  .era-bar{display:grid;grid-template-columns:1fr;gap:3px;min-height:0;padding:5px 10px}
+  .era-left{width:auto}
+  .era-now{font-size:12.5px}
+  .era-track{height:56px;width:100%}
+  .era-rail,.era-fill{top:6px}
+  .era-seg,.era-dot{top:2px}
+  .era-dot.active{margin-top:-2px}
+  .era-marker{top:-4px;height:20px}
+}
+/* 轨道不足 500px 时，五个时期与年限改为等宽一行并排，完整显示且互不重叠 */
+@container eratime (max-width:500px){
   .era-seg-lbl{display:none}
+  .era-rail,.era-fill{top:6px}
+  .era-seg,.era-dot{top:2px}
+  .era-dot.active{margin-top:-2px}
+  .era-marker{top:-2px;height:18px}
+  .era-legend{display:grid;margin-top:16px}
+}
+@container eratime (max-width:320px){
+  .era-legend-item b{font-size:9px;letter-spacing:0}
+  .era-legend-item span{font-size:7.5px;letter-spacing:-.02em}
 }
 @media(max-height:1000px) and (min-width:861px){
   .chapter{padding-top:12px;padding-bottom:10px;gap:clamp(5px,0.8vh,10px)}
@@ -710,6 +734,7 @@ p{margin:0}
     <div class="era-marker" id="eraMarker"></div>
     <div id="eraSegs"></div>
     <div id="eraDots"></div>
+    <div class="era-legend" id="eraLegend"></div>
   </div>
 </div>
 
@@ -1226,6 +1251,7 @@ function buildScroll(){
    年代轨迹：随卷轴逐幕推进，点击刻度可直达对应事件
    ============================================================ */
 const eraSegsEl=document.getElementById('eraSegs');
+const eraLegendEl=document.getElementById('eraLegend');
 const eraDotsEl=document.getElementById('eraDots');
 const eraNowEl=document.getElementById('eraNow');
 const eraFillEl=document.getElementById('eraFill');
@@ -1241,6 +1267,8 @@ function buildTimeline(){
     seg.style.left=left+'%';seg.style.width='calc('+width+'% - 4px)';seg.style.background=p.color;
     const lbl=el('div','era-seg-lbl',`<b>${p.name}</b><span>${p.years.replace('约前 ','约前')}</span>`);
     lbl.style.left=(left+width/2)+'%';eraSegsEl.appendChild(lbl);
+    const lg=el('div','era-legend-item',`<i style="background:${p.color}"></i><b>${p.name}</b><span>${p.years.replace(/\s+/g,'')}</span>`);
+    eraLegendEl.appendChild(lg);
   });
   CHAPTERS.forEach((c,i)=>{
     const b=el('button','era-dot');
@@ -1250,7 +1278,21 @@ function buildTimeline(){
     b.addEventListener('click',()=>goTo(i));
     eraDotsEl.appendChild(b);
   });
+  clampTimelineLabels();
 }
+function clampTimelineLabels(){
+  const track=document.getElementById('eraTrack');
+  const w=track.clientWidth;
+  if(!w)return;
+  eraSegsEl.querySelectorAll('.era-seg-lbl').forEach(l=>{
+    l.style.transform='';
+    const half=l.getBoundingClientRect().width/2;
+    const center=parseFloat(l.style.left)/100*w;
+    const safe=Math.min(w-half-2,Math.max(half+2,center));
+    l.style.transform=`translateX(calc(-50% + ${safe-center}px))`;
+  });
+}
+window.addEventListener('resize',clampTimelineLabels);
 function updateTimeline(index){
   const pct=index<0?0:(index>=CHAPTERS.length?100:eraPct(index));
   const fill=index<0?0:(index>=CHAPTERS.length?100:(index+1)/CHAPTERS.length*100);
